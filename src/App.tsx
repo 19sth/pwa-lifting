@@ -1,10 +1,13 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
-import './App.css';
-import Main from './pages/main';
-import Define from './pages/define';
-import MuLayout from './components/mulayout';
-import MuImportExport from './components/muimportexport';
-import { ROUTE_PREFIX } from './utils/constants';
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import "./App.css";
+import Main from "./pages/main";
+import MuLayout from "./components/mulayout";
+import MuImportExport from "./components/muimportexport";
+import Add from "./pages/add";
+import Detail from "./pages/detail";
+import AddPiece from "./pages/addPiece";
+import Session from "./pages/session";
+import { ROUTE_PREFIX } from "./utils/constants";
 
 function App() {
   return (
@@ -13,8 +16,10 @@ function App() {
         <Route path={`${ROUTE_PREFIX}/`} element={<MuLayout />}>
           <Route index element={<Main />} />
           <Route path="importexport" element={<MuImportExport />} />
-          <Route path="define" element={<Define />} />
-          <Route path="definition/:id" element={<Define />} />
+          <Route path="add" element={<Add />} />
+          <Route path="detail/:id" element={<Detail />} />
+          <Route path="add-piece/:id" element={<AddPiece />} />
+          <Route path="session/:id" element={<Session />} />
         </Route>
       </Routes>
     </BrowserRouter>
